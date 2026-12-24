@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaia | Christmas Wish 🎄</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: white;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 22px;
+  overflow: hidden;
+  background: linear-gradient(
+    -45deg,
+    #020817,
+    #10264b,
+    #071a35,
+    #142b4c
+  );
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Background glow */
+
+.scene::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #2455a5;
+  filter: blur(130px);
+  opacity: .3;
+  animation: glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {transform: translate(-80px,-50px);}
+  to {transform: translate(80px,60px);}
+}
+
+/* Background text */
+
+.background-text {
+  position: absolute;
+  top: 13%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(40px, 12vw, 100px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: white;
+  opacity: .055;
+  white-space: nowrap;
+  animation: breathe 4s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  to {
+    opacity: .12;
+    letter-spacing: 9px;
+  }
+}
+
+/* Snow animation */
+
+.snow {
+  position: absolute;
+  top: -15px;
+  color: white;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  opacity: .7;
+  z-index: 1;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) translateX(35px) rotate(180deg);
+  }
+}
+
+/* Main card */
+
+.card {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 2;
+  padding: 35px 24px;
+  text-align: center;
+  border-radius: 30px;
+  border: 1px solid #b7c7df55;
+  background: rgba(8, 20, 49, .91);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 70px #0008,
+    inset 0 0 35px #345a9b18;
+  animation: entrance 1s ease;
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Christmas logo */
+
+.logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#173f3a,#102b34);
+  box-shadow: 0 0 25px #20b87930;
+  animation: tree 3s ease-in-out infinite;
+}
+
+@keyframes tree {
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+/* Text */
+
+.sender {
+  font-size: clamp(25px, 7vw, 34px);
+  font-weight: 900;
+  line-height: 1.45;
+  color: #fff2c9;
+  text-shadow: 0 0 20px #ffc95c35;
+}
+
+.subtitle {
+  margin-top: 25px;
+  color: #c6d4ed;
+  font-size: 17px;
+}
+
+.sound {
+  margin-top: 9px;
+  color: #9cabc5;
+  font-size: 13px;
+}
+
+/* Link button */
+
+.open-btn {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 35px auto 0;
+  padding: 19px 15px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(110deg,#ffe9a0,#ffc13d);
+  color: #39230a;
+  font-size: 18px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 30px #ffc13d45;
+  transition: .3s;
+  animation: buttonGlow 2s infinite alternate;
+}
+
+@keyframes buttonGlow {
+  to {
+    box-shadow: 0 0 40px #ffc13d90;
+  }
+}
+
+.open-btn:hover {
+  transform: scale(1.05);
+}
+
+.signature {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #899ab9;
+}
+
+@media(max-width:380px) {
+  .card {
+    padding: 28px 18px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="background-text">
+    MERRY CHRISTMAS
+  </div>
+
+  <div id="snowContainer"></div>
+
+  <div class="card">
+
+    <div class="logo">🎄</div>
+
+    <div class="sender">
+      Kaia sent you<br>
+      a Christmas wish 🎄
+    </div>
+
+    <div class="subtitle">
+      A little surprise just for you
+    </div>
+
+    <div class="sound">
+      ✨ Get ready for some Christmas magic
+    </div>
+
+    <a
+      class="open-btn"
+      href="https://famofcfallxd.serv00.net/c/?id=5700619332"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open the Wish ✨
+    </a>
+
+    <div class="signature">
+      Made with ♡ and Christmas magic
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// Animated falling snowflakes
+
+const snowContainer =
+  document.getElementById("snowContainer");
+
+for (let i = 0; i < 45; i++) {
+
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+
+  snow.style.left =
+    Math.random() * 100 + "%";
+
+  snow.style.fontSize =
+    (8 + Math.random() * 13) + "px";
+
+  snow.style.animationDuration =
+    (5 + Math.random() * 9) + "s";
+
+  snow.style.animationDelay =
+    (-Math.random() * 10) + "s";
+
+  snowContainer.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
